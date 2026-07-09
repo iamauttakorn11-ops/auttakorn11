@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NESTA DECOR - Luxury Furniture & Lighting</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Sarabun:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        nesta: {
+                            gold: '#c5a880',
+                            goldDark: '#a3845b',
+                            darkBg: '#121110',
+                            cardBg: '#1c1a18',
+                            border: '#2c251e',
+                            lightBg: '#EAE5DB'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #EAE5DB;
+        }
+        .serif-font {
+            font-family: 'Cinzel', serif;
+        }
+        /* Custom Scrollbar for App Frame */
+        .custom-scroll::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #121110;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #c5a880;
+            border-radius: 999px;
+        }
+        /* Glassmorphism effects */
+        .glass-panel {
+            background: rgba(28, 26, 24, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        /* Active Tab Glow Style matching screenshot */
+        .active-tab-glow {
+            background: rgba(197, 168, 128, 0.15) !important;
+            border: 1px solid rgba(197, 168, 128, 0.6) !important;
+            color: #c5a880 !important;
+            box-shadow: 0 0 15px rgba(197, 168, 128, 0.2);
+        }
+        /* Special Golden Scan Button style */
+        .special-scan-active {
+            background: linear-gradient(135deg, rgba(197, 168, 128, 0.25), rgba(163, 132, 91, 0.1)) !important;
+            border: 2.5px solid #c5a880 !important;
+            color: #ffffff !important;
+            box-shadow: 0 0 20px rgba(197, 168, 128, 0.35);
+        }
+        /* Smooth zoom animation */
+        .zoom-img {
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .zoom-container:hover .zoom-img {
+            transform: scale(1.06);
+        }
+        
+        /* Neon Scanner Active Laser Animation */
+        @keyframes scanMoving {
+            0% { top: 0%; opacity: 0.8; }
+            50% { top: 100%; opacity: 0.8; }
+            100% { top: 0%; opacity: 0.8; }
+        }
+        .scanner-active-line {
+            animation: scanMoving 2s infinite ease-in-out;
+        }
+
+        /* Pulsing Target Hotspots */
+        @keyframes pulseGlow {
+            0% { transform: scale(0.9); opacity: 0.6; box-shadow: 0 0 0 0 rgba(197, 168, 128, 0.7); }
+            70% { transform: scale(1.1); opacity: 1; box-shadow: 0 0 0 10px rgba(197, 168, 128, 0); }
+            100% { transform: scale(0.9); opacity: 0.6; box-shadow: 0 0 0 0 rgba(197, 168, 128, 0); }
+        }
+        .pulsing-beacon {
+            animation: pulseGlow 1.8s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col overflow-x-hidden selection:bg-nesta-gold selection:text-nesta-darkBg">
+
+    <!-- TOP VIEWPORT SWITCHER CONTROL BAR -->
+    <div class="w-full bg-[#1c1a18] text-white border-b border-[#2c251e] py-3 px-4 flex flex-col sm:flex-row items-center justify-between gap-3 z-50 sticky top-0 shadow-md">
+        <div class="flex items-center space-x-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-nesta-gold animate-ping"></span>
+            <span class="serif-font font-bold text-xs tracking-widest text-nesta-gold">NESTA PREVIEW ENGINE v2.7</span>
+        </div>
+        <div class="flex items-center space-x-1 bg-[#121110] p-1 rounded-lg border border-nesta-border">
+            <button onclick="switchView('mobile')" id="btn-view-mobile" class="px-4 py-1.5 rounded text-xs font-semibold flex items-center space-x-2 transition-all duration-300 bg-nesta-gold text-nesta-darkBg">
+                <i class="fa-solid fa-mobile-screen-button"></i>
+                <span>กรอบมือถือ (ตามรูปตัวอย่าง)</span>
+            </button>
+            <button onclick="switchView('wide')" id="btn-view-wide" class="px-4 py-1.5 rounded text-xs font-semibold flex items-center space-x-2 transition-all duration-300 text-gray-400 hover:text-white">
+                <i class="fa-solid fa-desktop"></i>
+                <span>ขยายเต็มจอ (Responsive Wide)</span>
+            </button>
+        </div>
+        <div class="hidden md:block text-xs text-gray-400">
+            สลับโหมดเพื่อทดสอบความยืดหยุ่นของเลย์เอาต์หรูหรา
+        </div>
+    </div>
+
+    <!-- MAIN DEVICE FRAME WRAPPER -->
+    <div class="flex-grow flex items-center justify-center py-6 px-4 md:py-10 transition-all duration-500" id="main-viewport-container">
+        
+        <!-- SMARTPHONE DEVICE FRAME MODEL -->
+        <div id="device-shell" class="relative mx-auto border-[10px] border-[#1c1a18] rounded-[48px] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.6)] bg-nesta-darkBg transition-all duration-500 w-[385px] h-[835px] flex flex-col overflow-hidden">
+            
+            <!-- Dynamic Island / Smartphone Camera Notch -->
+            <div id="device-notch" class="absolute top-3 left-1/2 -translate-x-1/2 w-28 h-6 bg-black rounded-full z-50 flex items-center justify-between px-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#101010]"></span>
+                <span class="w-10 h-1 bg-[#101010] rounded"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#0a1030] border border-[#1a2050]"></span>
+            </div>
+            
+            <!-- INNER CONTAINER (NESTA DECOR APP CORE) -->
+            <div id="app-container" class="w-full h-full flex flex-col bg-[#121110] text-[#eaeaea] overflow-y-auto custom-scroll relative">
+                
+                <!-- 1. APP HEADER -->
+                <header class="bg-nesta-darkBg border-b border-nesta-border pt-12 pb-4 px-4 sticky top-0 z-30 flex flex-col space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-2.5">
+                            <span class="serif-font font-bold text-lg tracking-[0.2em] text-nesta-gold">N</span>
+                            <div class="flex flex-col">
+                                <span class="serif-font font-bold text-xs tracking-[0.15em] text-nesta-gold">NESTA</span>
+                                <span class="text-[8px] tracking-[0.3em] text-gray-400 -mt-1">DECOR</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <button onclick="switchTab('favorites')" class="relative text-gray-400 hover:text-nesta-gold transition-all">
+                                <i class="fa-regular fa-heart text-base"></i>
+                                <span id="fav-dot" class="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-[#c5a880] hidden"></span>
+                            </button>
+                            <button onclick="alertNotification('คุณไม่มีการแจ้งเตือนใหม่ในขณะนี้')" class="relative text-gray-400 hover:text-nesta-gold transition-all">
+                                <i class="fa-solid fa-bell text-base"></i>
+                                <span class="absolute -top-1 -right-1 w-1.5 h-1.5 rounded-full bg-red-500"></span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Location Selector -->
+                    <div class="bg-[#1c1a18] rounded-lg px-3 py-1.5 flex items-center justify-between border border-nesta-border cursor-pointer hover:bg-[#252220] transition-colors">
+                        <div class="flex items-center space-x-2 overflow-hidden">
+                            <i class="fa-solid fa-location-dot text-nesta-gold text-xs flex-shrink-0"></i>
+                            <span class="text-[10px] text-gray-300 truncate font-light">Nesta Penthouse Gallery (Thonglor)</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-down text-gray-500 text-[10px]"></i>
+                    </div>
+
+                    <!-- 5-TAB ICON NAVIGATION BAR -->
+                    <div class="grid grid-cols-5 gap-1.5 pt-2 border-t border-nesta-border/40">
+                        <!-- Tab 1: Home -->
+                        <button onclick="switchTab('home')" id="header-tab-home" class="flex flex-col items-center justify-center py-2.5 px-1 rounded-xl transition-all duration-300 bg-[#1c1a18] border border-transparent text-gray-400 hover:text-nesta-gold">
+                            <i class="fa-solid fa-house text-base mb-1.5"></i>
+                            <span class="text-[9px] font-bold tracking-wider">Home</span>
+                        </button>
+                        <!-- Tab 2: Shop -->
+                        <button onclick="switchTab('shop')" id="header-tab-shop" class="flex flex-col items-center justify-center py-2.5 px-1 rounded-xl transition-all duration-300 bg-[#1c1a18] border border-transparent text-gray-400 hover:text-nesta-gold">
+                            <i class="fa-solid fa-couch text-base mb-1.5"></i>
+                            <span class="text-[9px] font-bold tracking-wider">Shop</span>
+                        </button>
+                        <!-- Tab 3: Scan -->
+                        <button onclick="switchTab('scan')" id="header-tab-scan" class="flex flex-col items-center justify-center py-2.5 px-1 rounded-xl transition-all duration-300 bg-[#1c1a18] border border-transparent text-gray-400 hover:text-nesta-gold">
+                            <i class="fa-solid fa-expand text-base mb-1.5"></i>
+                            <span class="text-[9px] font-bold tracking-wider">Scan</span>
+                        </button>
+                        <!-- Tab 4: Favorites -->
+                        <button onclick="switchTab('favorites')" id="header-tab-favorites" class="flex flex-col items-center justify-center py-2.5 px-1 rounded-xl transition-all duration-300 bg-[#1c1a18] border border-transparent text-gray-400 hover:text-nesta-gold relative">
+                            <i class="fa-solid fa-heart text-base mb-1.5"></i>
+                            <span id="header-fav-badge" class="absolute top-1.5 right-2 w-3.5 h-3.5 bg-nesta-gold text-nesta-darkBg font-extrabold text-[8px] rounded-full flex items-center justify-center hidden">0</span>
+                            <span class="text-[9px] font-bold tracking-wider">Favorites</span>
+                        </button>
+                        <!-- Tab 5: Cart -->
+                        <button onclick="switchTab('cart')" id="header-tab-cart" class="flex flex-col items-center justify-center py-2.5 px-1 rounded-xl transition-all duration-300 bg-[#1c1a18] border border-transparent text-gray-400 hover:text-nesta-gold relative">
+                            <i class="fa-solid fa-shopping-bag text-base mb-1.5"></i>
+                            <span id="header-cart-badge" class="absolute top-1.5 right-2 w-3.5 h-3.5 bg-nesta-gold text-nesta-darkBg font-extrabold text-[8px] rounded-full flex items-center justify-center hidden">0</span>
+                            <span class="text-[9px] font-bold tracking-wider">Cart</span>
+                        </button>
+                        <!-- Tab 6: Consult (New v2.7) -->
+                        <button onclick="switchTab('consultation')" id="header-tab-consultation" class="flex flex-col items-center justify-center py-2.5 px-1 rounded-xl transition-all duration-300 bg-[#1c1a18] border border-transparent text-gray-400 hover:text-nesta-gold">
+                            <i class="fa-solid fa-comments text-base mb-1.5"></i>
+                            <span class="text-[9px] font-bold tracking-wider">Consult</span>
+                        </button>
+                    </div>
+                </header>
+
+                <!-- MAIN APP CONTENT AREA -->
+                <main class="flex-grow pb-8" id="app-main-content">
+                    
+                    <!-- ACTIVE TAB VIEW 1: HOME -->
+                    <div id="view-home" class="space-y-6">
+                        
+                        <!-- TAB HEADER TITLE -->
+                        <div class="px-4 pt-3 flex justify-between items-center">
+                            <div class="h-px bg-nesta-border flex-grow"></div>
+                            <span class="serif-font text-[10px] uppercase tracking-[0.4em] text-gray-400 mx-4 font-light">HOME (activeTab)</span>
+                            <div class="h-px bg-nesta-border flex-grow"></div>
+                        </div>
+
+                        <!-- HERO CAROUSEL -->
+                        <div class="px-4">
+                            <div class="relative rounded-2xl overflow-hidden h-44 group cursor-pointer">
+                                <!-- Slides -->
+                                <div id="carousel-slides" class="w-full h-full relative">
+                                    <!-- Slide 1 -->
+                                    <div class="carousel-slide absolute inset-0 transition-opacity duration-1000 opacity-100 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80')">
+                                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+                                        <div class="absolute bottom-4 left-4 right-4 text-left">
+                                            <h3 class="serif-font text-sm font-bold text-white tracking-wider leading-snug">พรีเมียมคอลเลกชันใหม่...</h3>
+                                            <p class="text-[9px] text-gray-300 font-light mt-0.5">คัดสรรเฟอร์นิเจอร์สุดลักชัวรีนำเข้าสไตล์อิตาลี</p>
+                                        </div>
+                                    </div>
+                                    <!-- Slide 2 -->
+                                    <div class="carousel-slide absolute inset-0 transition-opacity duration-1000 opacity-0 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1543248939-ff40856f65d4?auto=format&fit=crop&w=800&q=80')">
+                                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+                                        <div class="absolute bottom-4 left-4 right-4 text-left">
+                                            <h3 class="serif-font text-sm font-bold text-white tracking-wider leading-snug">ส่องประกายสุนทรียศิลป์แห่งแสงไฟ</h3>
+                                            <p class="text-[9px] text-gray-300 font-light mt-0.5">คริสตัลระย้าเกรดพรีเมียมเจียระไนประณีต</p>
+                                        </div>
+                                    </div>
+                                    <!-- Slide 3 -->
+                                    <div class="carousel-slide absolute inset-0 transition-opacity duration-1000 opacity-0 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1577140917170-285929fb55b7?auto=format&fit=crop&w=800&q=80')">
+                                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+                                        <div class="absolute bottom-4 left-4 right-4 text-left">
+                                            <h3 class="serif-font text-sm font-bold text-white tracking-wider leading-snug">เติมเต็มความสมบูรณ์แบบระดับมาสเตอร์พีซ</h3>
+                                            <p class="text-[9px] text-gray-300 font-light mt-0.5">ดีไซน์ที่ไม่มีวันล้าสมัย คู่ควรแก่บ้านคุณ</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Carousel dots -->
+                                <div class="absolute bottom-4 right-4 flex space-x-1.5 z-10">
+                                    <span onclick="setSlide(0)" class="carousel-dot w-1.5 h-1.5 rounded-full bg-white transition-all cursor-pointer"></span>
+                                    <span onclick="setSlide(1)" class="carousel-dot w-1.5 h-1.5 rounded-full bg-white/40 transition-all cursor-pointer"></span>
+                                    <span onclick="setSlide(2)" class="carousel-dot w-1.5 h-1.5 rounded-full bg-white/40 transition-all cursor-pointer"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BROWSE BY SPACE SECTION -->
+                        <div class="space-y-3">
+                            <div class="px-4 flex items-center justify-between">
+                                <h2 class="serif-font text-xs tracking-widest font-bold text-white uppercase">Browse by space</h2>
+                                <span class="text-[10px] text-nesta-gold cursor-pointer hover:underline" onclick="filterSpace('all')">ดูทั้งหมด</span>
+                            </div>
+                            <!-- Category list horizontally scrollable -->
+                            <div class="flex space-x-3 overflow-x-auto px-4 pb-1 custom-scroll">
+                                <div onclick="filterSpace('living')" class="flex-shrink-0 w-20 text-center space-y-1.5 cursor-pointer group">
+                                    <div class="w-20 h-20 rounded-xl overflow-hidden border border-nesta-border group-hover:border-nesta-gold transition-all">
+                                        <img src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?auto=format&fit=crop&w=200&q=80" alt="Living Room" class="w-full h-full object-cover">
+                                    </div>
+                                    <p class="text-[10px] font-semibold text-gray-300 group-hover:text-nesta-gold">Living</p>
+                                </div>
+                                <div onclick="filterSpace('study')" class="flex-shrink-0 w-20 text-center space-y-1.5 cursor-pointer group">
+                                    <div class="w-20 h-20 rounded-xl overflow-hidden border border-nesta-border group-hover:border-nesta-gold transition-all">
+                                        <img src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=200&q=80" alt="Study" class="w-full h-full object-cover">
+                                    </div>
+                                    <p class="text-[10px] font-semibold text-gray-300 group-hover:text-nesta-gold">Study</p>
+                                </div>
+                                <div onclick="filterSpace('bedroom')" class="flex-shrink-0 w-20 text-center space-y-1.5 cursor-pointer group">
+                                    <div class="w-20 h-20 rounded-xl overflow-hidden border border-nesta-border group-hover:border-nesta-gold transition-all">
+                                        <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=200&q=80" alt="Bedroom" class="w-full h-full object-cover">
+                                    </div>
+                                    <p class="text-[10px] font-semibold text-gray-300 group-hover:text-nesta-gold">Bedroom</p>
+                                </div>
+                                <div onclick="filterSpace('dining')" class="flex-shrink-0 w-20 text-center space-y-1.5 cursor-pointer group">
+                                    <div class="w-20 h-20 rounded-xl overflow-hidden border border-nesta-border group-hover:border-nesta-gold transition-all">
+                                        <img src="https://images.unsplash.com/photo-1577140917170-285929fb55b7?auto=format&fit=crop&w=200&q=80" alt="Dining" class="w-full h-full object-cover">
+                                    </div>
+                                    <p class="text-[10px] font-semibold text-gray-300 group-hover:text-nesta-gold">Dining</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SCAN IN-STORE -->
+                        <div class="px-4">
+                            <div onclick="switchTab('scan')" class="bg-gradient-to-r from-[#1c1a18] to-[#121110] border border-nesta-border rounded-xl p-3 flex items-center justify-between cursor-pointer hover:border-nesta-gold transition-all group">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-nesta-gold/20 to-transparent flex items-center justify-center border border-nesta-gold/30">
+                                        <i class="fa-solid fa-qrcode text-nesta-gold text-lg"></i>
+                                    </div>
+                                    <div class="text-left">
+                                        <p class="text-xs font-bold text-white group-hover:text-nesta-gold">Scan In-Store</p>
+                                        <p class="text-[9px] text-gray-400 font-light">Scan the Scanning Theme (#121110)</p>
+                                    </div>
+                                </div>
+                                <i class="fa-solid fa-circle-play text-nesta-gold text-sm opacity-80 group-hover:scale-110 transition-transform"></i>
+                            </div>
+                        </div>
+
+                        <!-- SEASONAL RECOMMENDATIONS -->
+                        <div class="space-y-4">
+                            <div class="px-4 flex items-center justify-between">
+                                <h2 class="serif-font text-xs tracking-widest font-bold text-white uppercase">แนะนำประจำฤดูกาล</h2>
+                                <span class="text-[10px] text-gray-400 font-light" id="product-count-home">14 รายการ</span>
+                            </div>
+
+                            <!-- Dual column luxury grid -> Updated to responsive grid -->
+                            <div class="px-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3" id="home-product-grid">
+                                <!-- JS will inject products here -->
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- ACTIVE TAB VIEW 2: SHOP -->
+                    <div id="view-shop" class="hidden px-4 py-3 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h2 class="serif-font text-sm tracking-wider font-bold text-white">COLLECTION CATALOG</h2>
+                            <div class="flex space-x-1">
+                                <button onclick="setCatalogFilter('all')" id="cf-all" class="text-[9px] font-bold px-2.5 py-1 rounded bg-nesta-gold text-nesta-darkBg">ทั้งหมด</button>
+                                <button onclick="setCatalogFilter('lighting')" id="cf-lighting" class="text-[9px] font-bold px-2.5 py-1 rounded bg-[#1c1a18] text-gray-400">โคมไฟ</button>
+                                <button onclick="setCatalogFilter('sofa')" id="cf-sofa" class="text-[9px] font-bold px-2.5 py-1 rounded bg-[#1c1a18] text-gray-400">โซฟา</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Catalog list layout -->
+                        <div class="space-y-3" id="catalog-products-list">
+                            <!-- JS Inject -->
+                        </div>
+                    </div>
+
+                    <!-- ACTIVE TAB VIEW 3: SCAN (UPDATED INTUITIVE AR OBJECT SEARCH & DETECTOR) -->
+                    <div id="view-scan" class="hidden px-4 py-3 h-full flex flex-col justify-between space-y-4">
+                        <div class="text-center space-y-1 py-1">
+                            <h2 class="serif-font text-sm font-bold tracking-widest text-nesta-gold">NESTA SMART SCANNER</h2>
+                            <p class="text-[9px] text-gray-400 max-w-[310px] mx-auto font-light leading-relaxed">ตรวจจับเฟอร์นิเจอร์และโคมไฟสุดหรูภายในโชว์รูมโดยอัตโนมัติ เพื่อตรวจสอบข้อมูลและการสั่งซื้อทันที</p>
+                        </div>
+
+                        <!-- Interactive Scan Viewport Container -->
+                        <div class="relative w-full h-[320px] bg-black/60 rounded-3xl border border-nesta-border overflow-hidden flex items-center justify-center">
+                            
+                            <!-- Main Backdrop (Living room model) -->
+                            <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=600&q=80" alt="Room Scan Backdrop" class="absolute inset-0 w-full h-full object-cover opacity-70">
+                            
+                            <!-- Static Scanning Overlay Grid -->
+                            <div class="absolute inset-6 border border-white/15 rounded-2xl pointer-events-none flex flex-col justify-between p-2">
+                                <div class="flex justify-between">
+                                    <div class="w-4 h-4 border-t-2 border-l-2 border-nesta-gold/60"></div>
+                                    <div class="w-4 h-4 border-t-2 border-r-2 border-nesta-gold/60"></div>
+                                </div>
+                                <div class="flex justify-between">
+                                    <div class="w-4 h-4 border-b-2 border-l-2 border-nesta-gold/60"></div>
+                                    <div class="w-4 h-4 border-b-2 border-r-2 border-nesta-gold/60"></div>
+                                </div>
+                            </div>
+
+                            <!-- Animated Scanning Laser Line -->
+                            <div id="scan-laser" class="absolute left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-nesta-gold to-transparent z-10 shadow-[0_0_12px_#c5a880] hidden"></div>
+
+                            <!-- PULSING TARGET HOTSPOTS (Hidden by default, shown after scanning) -->
+                            <div id="scan-hotspots" class="absolute inset-0 z-20 pointer-events-auto hidden">
+                                <!-- Chandelier Hotspot -->
+                                <button onclick="selectScannedProduct(1)" class="absolute top-[20%] left-[48%] w-6 h-6 rounded-full bg-nesta-gold/30 pulsing-beacon flex items-center justify-center border border-nesta-gold shadow-lg cursor-pointer transform hover:scale-125 transition-transform">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-white"></span>
+                                </button>
+                                <!-- Sofa Hotspot -->
+                                <button onclick="selectScannedProduct(4)" class="absolute top-[68%] left-[28%] w-6 h-6 rounded-full bg-nesta-gold/30 pulsing-beacon flex items-center justify-center border border-nesta-gold shadow-lg cursor-pointer transform hover:scale-125 transition-transform">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-white"></span>
+                                </button>
+                                <!-- Table Hotspot -->
+                                <button onclick="selectScannedProduct(11)" class="absolute top-[75%] left-[62%] w-6 h-6 rounded-full bg-nesta-gold/30 pulsing-beacon flex items-center justify-center border border-nesta-gold shadow-lg cursor-pointer transform hover:scale-125 transition-transform">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-white"></span>
+                                </button>
+                            </div>
+
+                            <!-- Overlay Scan Instruction Banner -->
+                            <div id="scan-instruct-overlay" class="absolute inset-0 bg-black/60 backdrop-blur-sm flex flex-col items-center justify-center p-4 text-center z-30 transition-all duration-500">
+                                <div class="w-16 h-16 rounded-full bg-[#1c1a18] border border-nesta-gold/30 flex items-center justify-center mb-3">
+                                    <i class="fa-solid fa-expand text-nesta-gold text-2xl animate-pulse"></i>
+                                </div>
+                                <h3 class="serif-font text-xs font-bold text-white tracking-widest uppercase mb-1">พร้อมสแกนพื้นที่</h3>
+                                <p class="text-[9px] text-gray-400 max-w-[210px] mb-4 font-light leading-relaxed">ระบบ AI จะวิเคราะห์ห้องเพื่อหาผลิตภัณฑ์หรูหราของ NESTA DECOR</p>
+                                <button onclick="triggerSmartScan()" class="bg-gradient-to-r from-nesta-gold to-nesta-goldDark text-nesta-darkBg text-[10px] font-bold px-6 py-2 rounded-lg tracking-widest uppercase shadow-lg">
+                                    เริ่มสแกนห้อง (Start Scan)
+                                </button>
+                            </div>
+
+                            <!-- Scanning Status Display -->
+                            <div id="scan-status-pill" class="absolute top-4 left-1/2 -translate-x-1/2 bg-black/85 backdrop-blur border border-nesta-border px-3 py-1 rounded-full text-[8px] font-semibold text-nesta-gold tracking-widest uppercase hidden z-30 flex items-center space-x-1.5">
+                                <i class="fa-solid fa-spinner animate-spin"></i>
+                                <span id="scan-status-text">กำลังสแกน...</span>
+                            </div>
+                        </div>
+
+                        <!-- AUTOMATIC SEARCH RESULT DISPLAY -->
+                        <div id="scan-results-box" class="space-y-2 text-left opacity-40 transition-opacity duration-500">
+                            <span class="text-[8px] font-bold text-gray-400 tracking-widest uppercase block">ผลการวิเคราะห์สแกนห้อง (Search Results)</span>
+                            
+                            <!-- Active Found Product Card -->
+                            <div id="scanned-product-card" class="bg-[#1c1a18] border border-nesta-border rounded-xl p-3 flex items-center justify-between transition-all duration-300 min-h-[76px]">
+                                <div class="flex items-center space-x-3 w-[72%]">
+                                    <div class="w-12 h-12 bg-[#121110] border border-nesta-border rounded-lg flex items-center justify-center overflow-hidden flex-shrink-0">
+                                        <i class="fa-solid fa-expand text-gray-600 text-sm" id="scanned-product-placeholder"></i>
+                                        <img src="" id="scanned-product-img" class="w-full h-full object-cover hidden">
+                                    </div>
+                                    <div class="overflow-hidden">
+                                        <h4 id="scanned-product-name" class="text-[10px] font-bold text-gray-500 truncate">กรุณากดเริ่มสแกนเพื่อค้นหาวัตถุในห้อง</h4>
+                                        <p id="scanned-product-price" class="text-nesta-gold text-[10px] font-bold mt-0.5">฿0</p>
+                                    </div>
+                                </div>
+                                <div class="flex flex-col space-y-1 w-[25%] flex-shrink-0">
+                                    <button id="scanned-product-details-btn" class="bg-[#121110] text-gray-400 text-[8px] font-bold py-1 px-1.5 rounded border border-nesta-border cursor-not-allowed" disabled>
+                                        ดูรายละเอียด
+                                    </button>
+                                    <button id="scanned-product-cart-btn" class="bg-nesta-gold text-nesta-darkBg text-[8px] font-bold py-1 px-1.5 rounded cursor-not-allowed" disabled>
+                                        ใส่ตะกร้า
+                                    </button>
+                                </div>
+                            </div>
+
+                            <p class="text-[8px] text-gray-500 font-light text-center" id="scan-tip-text">เคล็ดลับ: เมื่อการสแกนเสร็จสิ้น คุณสามารถแตะที่จุดเรืองแสงสีทองบนรูปเพื่อสลับดูสินค้าแต่ละชิ้นได้</p>
+                        </div>
+                    </div>
+
+                    <!-- ACTIVE TAB VIEW 4: FAVORITES -->
+                    <div id="view-favorites" class="hidden px-4 py-3 space-y-4">
+                        <h2 class="serif-font text-sm font-bold tracking-wider text-white">รายการโปรดส่วนตัว</h2>
+                        <div class="space-y-3" id="favorites-list">
+                            <!-- JS Inject -->
+                            <div class="py-12 text-center text-gray-500 space-y-2">
+                                <i class="fa-regular fa-heart text-3xl text-gray-700"></i>
+                                <p class="text-[10px] font-light">ยังไม่มีสินค้าที่ถูกเพิ่มในรายการโปรด</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ACTIVE TAB VIEW 5: CART -->
+                    <div id="view-cart" class="hidden px-4 py-3 space-y-4">
+                        <h2 class="serif-font text-sm font-bold tracking-wider text-white">ตะกร้าสินค้าของคุณ</h2>
+                        
+                        <!-- List -->
+                        <div class="space-y-3 min-h-[250px]" id="app-cart-list">
+                            <!-- JS Inject -->
+                        </div>
+
+                        <!-- Summary -->
+                        <div class="border-t border-nesta-border pt-4 space-y-3">
+                            <div class="flex justify-between items-center">
+                                <span class="text-[10px] text-gray-400">ค่าจัดส่ง & ประกอบระดับลักชัวรี:</span>
+                                <span class="text-[10px] text-nesta-gold font-bold">ฟรีบริการพรีเมียม</span>
+                            </div>
+                            <div class="flex justify-between items-center border-b border-nesta-border pb-3">
+                                <span class="text-xs text-white">ราคารวมสุทธิ:</span>
+                                <span class="text-sm text-nesta-gold font-bold" id="app-cart-total">฿0</span>
+                            </div>
+                            <button onclick="checkoutApp()" class="w-full bg-gradient-to-r from-nesta-gold to-nesta-goldDark text-nesta-darkBg font-bold py-3 rounded-lg text-xs tracking-widest uppercase hover:opacity-90 transition-opacity">
+                                ดำเนินการชำระเงิน / ยืนยันการจอง
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ACTIVE TAB VIEW 6: CONSULTATION (New v2.7) -->
+                    <div id="view-consultation" class="hidden px-4 py-3 space-y-4">
+                        <h2 class="serif-font text-sm font-bold tracking-wider text-white">NESTA CONCIERGE</h2>
+                        <div class="bg-gradient-to-b from-[#1c1a18] to-nesta-darkBg border border-nesta-border rounded-xl p-5 space-y-4">
+                            <div class="text-center space-y-2">
+                                <i class="fa-solid fa-headset text-nesta-gold text-3xl"></i>
+                                <h3 class="text-xs font-bold text-white">ต้องการคำปรึกษาจากดีไซเนอร์?</h3>
+                                <p class="text-[9px] text-gray-400 leading-relaxed">ทีมผู้เชี่ยวชาญพร้อมให้คำแนะนำในการจัดแต่งบ้านตามสไตล์คุณในระดับ Private</p>
+                            </div>
+                            <button onclick="showToast('เชื่อมต่อกับดีไซเนอร์...')" class="w-full bg-nesta-gold text-nesta-darkBg font-bold py-3 rounded-lg text-[10px] tracking-widest uppercase hover:opacity-90">
+                                เริ่มแชทปรึกษา
+                            </button>
+                            <button onclick="showToast('จองคิวสำเร็จ!')" class="w-full bg-transparent border border-nesta-border text-gray-400 font-bold py-3 rounded-lg text-[10px] tracking-widest uppercase hover:border-nesta-gold hover:text-nesta-gold">
+                                นัดหมายเข้าชมโชว์รูม
+                            </button>
+                        </div>
+                    </div>
+
+                </main>
+
+            </div>
+
+            <!-- DETAIL OVERLAY MODAL (MOVED OUTSIDE SCROLLABLE CONTAINER FOR FIXED VIEWPORT POSITION) -->
+            <div id="detail-overlay" class="absolute inset-0 bg-black/95 z-40 hidden flex-col justify-end transition-all duration-300">
+                <div class="bg-nesta-darkBg border-t border-nesta-border rounded-t-[32px] p-6 space-y-5 max-h-[85%] overflow-y-auto custom-scroll relative">
+                    <!-- Close bar -->
+                    <button onclick="closeDetailOverlay()" class="absolute top-4 right-4 bg-[#1c1a18] hover:bg-nesta-gold hover:text-nesta-darkBg text-gray-400 w-8 h-8 rounded-full flex items-center justify-center transition-colors">
+                        <i class="fa-solid fa-xmark text-sm"></i>
+                    </button>
+
+                    <div class="w-full h-48 rounded-2xl overflow-hidden border border-nesta-border bg-black">
+                        <img id="detail-img" src="" alt="Detail Image" class="w-full h-full object-cover">
+                    </div>
+
+                    <div class="space-y-2">
+                        <span id="detail-category" class="text-[9px] font-bold text-nesta-gold uppercase tracking-[0.2em] bg-nesta-gold/10 px-2 py-0.5 rounded border border-nesta-gold/20 inline-block">CATEGORY</span>
+                        <h3 id="detail-title" class="serif-font text-base font-bold text-white tracking-wide">Product Title</h3>
+                        <p id="detail-price" class="text-nesta-gold text-sm font-bold">฿0</p>
+                    </div>
+
+                    <p id="detail-desc" class="text-[10px] text-gray-400 leading-relaxed font-light">Product rich description goes here in detailed format.</p>
+
+                    <!-- Extra details spec grid -->
+                    <div class="grid grid-cols-2 gap-3 text-[9px] text-gray-400">
+                        <div class="bg-[#1c1a18] p-2.5 rounded-lg border border-nesta-border">
+                            <span class="block text-[8px] text-gray-500 uppercase tracking-widest mb-0.5">ขนาดผลิตภัณฑ์</span>
+                            <span id="detail-size" class="text-white font-medium">-</span>
+                        </div>
+                        <div class="bg-[#1c1a18] p-2.5 rounded-lg border border-nesta-border">
+                            <span class="block text-[8px] text-gray-500 uppercase tracking-widest mb-0.5">วัสดุโครงสร้าง</span>
+                            <span id="detail-material" class="text-white font-medium">-</span>
+                        </div>
+                    </div>
+
+                    <!-- Add to cart button inside overlay -->
+                    <button id="detail-add-btn" class="w-full bg-gradient-to-r from-nesta-gold to-nesta-goldDark text-nesta-darkBg py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest flex items-center justify-center space-x-2">
+                        <i class="fa-solid fa-cart-plus"></i>
+                        <span>เพิ่มลงตะกร้าสินค้า</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- LUXURY TOAST CONTAINER (MOVED OUTSIDE FOR CONSTANT BOTTOM PLACEMENT) -->
+            <div id="toast-notif" class="absolute bottom-6 left-1/2 -translate-x-1/2 bg-gradient-to-r from-nesta-gold to-nesta-goldDark text-nesta-darkBg px-4 py-2 rounded-lg text-[10px] font-bold tracking-wider uppercase shadow-xl transition-all duration-300 opacity-0 transform translate-y-3 pointer-events-none z-50 flex items-center space-x-1.5">
+                <i class="fa-solid fa-circle-check"></i>
+                <span id="toast-text">สำเร็จ!</span>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- JS ENGINE LOGIC -->
+    <script>
+        // PREMIUM CORE LUXURY DATA (14 Items - Absolute high-quality photography)
+        const products = [
+            {
+                id: 1,
+                name: "โคมระย้าแกรนด์คริสตัลหยาดคลื่น",
+                category: "lighting",
+                space: "dining",
+                price: 135000,
+                desc: "โคมระย้าคริสตัลระยับระยิบแบบระบายคลื่นประณีตสวยงาม ดึงดูดทุกคู่สายตาสะท้อนรสนิยมที่ไม่มีวันจางหาย",
+                img: "https://images.unsplash.com/photo-1543248939-ff40856f65d4?auto=format&fit=crop&w=400&q=80",
+                size: "120 ซม. x 45 ซม.",
+                material: "สเตนเลสสตีลชุบทอง 24K และแก้วคริสตัลเจียระไน K9",
+                colors: ["#C5A880", "#E1D5C1"]
+            },
+            {
+                id: 2,
+                name: "โคมไฟระย้าคริสตัลสี่เหลี่ยมพีระมิด",
+                category: "lighting",
+                space: "living",
+                price: 189000,
+                desc: "ดีไซน์เรขาคณิตรูปทรงพีระมิดแบบลดหลั่นชั้น เพื่อสร้างแสงเงาตกกระทบที่น่าทึ่งในพื้นที่ห้องรับแขกของคุณ",
+                img: "https://images.unsplash.com/photo-1565814636199-ae8133055c1c?auto=format&fit=crop&w=400&q=80",
+                size: "90 ซม. x 120 ซม.",
+                material: "โครงทองแดงและคริสตัลใสลดหลั่น",
+                colors: ["#C5A880", "#121110"]
+            },
+            {
+                id: 3,
+                name: "โคมระย้าพรีเมียมคริสตัลวงแหวนคู่",
+                category: "lighting",
+                space: "study",
+                price: 115000,
+                desc: "โมเดิร์นลักชัวรีวงแหวนคริสตัลสะท้อนภาพตระการตา ปรับเปลี่ยนมุมมองและองศาการแขวนได้อย่างอิสระ",
+                img: "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=400&q=80",
+                size: "80 ซม. + 60 ซม.",
+                material: "อะลูมิเนียมขัดทรายพร้อมสายคริสตัลออปติกไลท์",
+                colors: ["#D4AF37", "#FFFFFF"]
+            },
+            {
+                id: 4,
+                name: "โซฟาแอลเชปหนังอิตาเลียนสีคาราเมล",
+                category: "sofa",
+                space: "living",
+                price: 295000,
+                desc: "หนังสัมผัสพรีเมียมหรูสีคาราเมลนุ่มลึก ผสานพนักโอบกระชับ และดีไซน์แผ่นรองเสริมพิเศษในแบบฉบับมิลาน",
+                img: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=400&q=80",
+                size: "320 ซม. x 185 ซม.",
+                material: "หนังวัวแท้ฟูลเกรน โครงสร้างไม้สักทอง",
+                colors: ["#8B5A2B", "#4A2F13"]
+            },
+            {
+                id: 5,
+                name: "โซฟาโมเดิร์นทักซิโด้ผ้าพรีเมียมลินิน",
+                category: "sofa",
+                space: "living",
+                price: 168000,
+                desc: "อบอุ่นสบายตาในสีครีมเฉดสว่าง บุผ้าทอเกรดประณีตทนทาน ปลดปล่อยความเครียดสู่ความนุ่มลึกไร้ระดับ",
+                img: "https://images.unsplash.com/photo-1484101403633-562f891dc89a?auto=format&fit=crop&w=400&q=80",
+                size: "240 ซม. x 95 ซม.",
+                material: "ผ้าลินินทอมือ โครงเหล็กไร้รอยต่อ",
+                colors: ["#E5DEC9", "#BEB7A4"]
+            },
+            {
+                id: 6,
+                name: "เก้าอี้เลาจน์ดีไซน์อิมพีเรียลลักชัวรี",
+                category: "sofa",
+                space: "study",
+                price: 58000,
+                desc: "เก้าอี้ประติมากรรมนั่งพักผ่อนสะท้อนเอกลักษณ์เฉพาะตัว ปรากฏความงามอย่างงามสง่าในห้องทำงานชั้นเอก",
+                img: "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=400&q=80",
+                size: "85 ซม. x 90 ซม.",
+                material: "ผ้าแคนวาสอย่างดีและฐานหมุนสเตนเลส",
+                colors: ["#BEB7A4", "#121110"]
+            },
+            {
+                id: 7,
+                name: "เตียงนอนบุกำมะหยี่สีเทาพรีเมียม",
+                category: "furniture",
+                space: "bedroom",
+                price: 145000,
+                desc: "ผ่อนคลายสไตล์พระราชวังยุโรป ด้วยเตียงนอนบุกำมะหยี่แท้เฉดเทาควันบุหรี่ หัวเตียงสูงปักหมุดลายสวยงาม",
+                img: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=400&q=80",
+                size: "6 ฟุต (คิงไซส์)",
+                material: "โครงไม้สักแท้เนื้อแข็งและกำมะหยี่นุ่มสะท้อนเงา",
+                colors: ["#7F8C8D", "#34495E"]
+            },
+            {
+                id: 8,
+                name: "โต๊ะรับประทานอาหารหินอ่อนคาราร่า",
+                category: "furniture",
+                space: "dining",
+                price: 220000,
+                desc: "แผ่นหินอ่อนสีขาวคัลลากัตต้าลายพริ้วธรรมชาติ ขัดผิวสลวยสะท้อนแสงนวลคู่กับขาทองอย่างสมบูรณ์แบบ",
+                img: "https://images.unsplash.com/photo-1577140917170-285929fb55b7?auto=format&fit=crop&w=400&q=80",
+                size: "220 ซม. x 100 ซม.",
+                material: "หินอ่อนแท้คาลากัตต้ามาร์เบิลและทองแชมเปญ",
+                colors: ["#FFFFFF", "#CCCCCC"]
+            },
+            {
+                id: 9,
+                name: "ตู้เก็บของอเนกประสงค์ไม้โอ๊คชาร์โคล",
+                category: "furniture",
+                space: "study",
+                price: 89000,
+                desc: "แต่งห้องรับแขกหรือห้องทำงานด้วยความเข้มสไตล์สแกนดิเนเวียน ประดับด้วยมือจับโลหะสีทองหรู",
+                img: "https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=400&q=80",
+                size: "180 ซม. x 45 ซม.",
+                material: "ไม้โอ๊คแท้ย้อมดำชาร์โคลและขาสเตนเลส",
+                colors: ["#1C1A18", "#7F8C8D"]
+            },
+            {
+                id: 10,
+                name: "โคมระย้าพริสตัลหยาดฝนคลาสสิก",
+                category: "lighting",
+                space: "bedroom",
+                price: 98000,
+                desc: "คริสตัลระย้าเกรดพรีเมียมเรียงชั้นแบบทวิสต์เกลียว มอบแสงกระจายละมุนสร้างความสงบภายในห้องนอน",
+                img: "https://images.unsplash.com/photo-1517999144091-3d9dca6d1e43?auto=format&fit=crop&w=400&q=80",
+                size: "60 ซม. x 80 ซม.",
+                material: "คริสตัลระย้าสวารอฟสกี้และโครงชุบสีทองคำขาว",
+                colors: ["#FFFFFF", "#E1D5C1"]
+            },
+            {
+                id: 11,
+                name: "โต๊ะกาแฟหน้าหินอ่อนกลมแบบคู่",
+                category: "furniture",
+                space: "living",
+                price: 74000,
+                desc: "ท็อปหินอ่อนแท้สไตล์โมเดิร์นสองระดับที่สามารถเลื่อนปรับจัดวางรูปทรงอิสระเพื่อตอบโจทย์มุมนั่งเล่น",
+                img: "https://images.unsplash.com/photo-1581428982868-e410dd047a90?auto=format&fit=crop&w=400&q=80",
+                size: "90 ซม. และ 70 ซม.",
+                material: "หินอ่อนเนโรมาร์คิน่าฐานโลหะสีบรอนซ์ทอง",
+                colors: ["#121110", "#FFFFFF"]
+            },
+            {
+                id: 12,
+                name: "โคมไฟตั้งพื้นเหล็กดัดสีทองสเตลล่า",
+                category: "lighting",
+                space: "study",
+                price: 45000,
+                desc: "สร้างสปอตไลต์แห่งความคิดสร้างสรรค์ด้วยโคมไฟตั้งพื้นสีทองเหลือง ปรับองศาได้ดีเยี่ยมสำหรับห้องทำงาน",
+                img: "https://images.unsplash.com/photo-1520699049698-acd2fccb8cc8?auto=format&fit=crop&w=400&q=80",
+                size: "สูง 165 ซม.",
+                material: "ทองเหลืองตีขัดด้านแฮนด์เมดชั้นดี",
+                colors: ["#D4AF37", "#121110"]
+            },
+            {
+                id: 13,
+                name: "เก้าอี้ประธานทานอาหารบุหนังกำมะหยี่",
+                category: "furniture",
+                space: "dining",
+                price: 24000,
+                desc: "สัมผัสความอบอุ่นสบายยาวนานขณะร่วมมื้อค่ำ เก้าอี้บุโฟมหนาพิเศษตบแต่งด้ายตะเข็บประณีตสีกรมท่า",
+                img: "https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=400&q=80",
+                size: "55 ซม. x 58 ซม. x 88 ซม.",
+                material: "เกรดผ้าหงส์พรีเมียมทอหนา 2.5 นิ้ว ขาเหล็กกล้าสีดำปลายทอง",
+                colors: ["#34495E", "#E5DEC9"]
+            },
+            {
+                id: 14,
+                name: "เก้าอี้พักผ่อนหนังกวางสไตล์สวีเดน",
+                category: "furniture",
+                space: "living",
+                price: 48000,
+                desc: "ความสมดุลของการสปริงตัว เก้าอี้โยกบุนวมนุ่มโอบด้านหลัง โดดเด่นเป็นพิเศษสำหรับมุมพักผ่อนส่วนตัว",
+                img: "https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?auto=format&fit=crop&w=400&q=80",
+                size: "75 ซม. x 80 ซม.",
+                material: "หนังกวางเทียมแบบกันน้ำและโครงสแตนเลสโครเมียม",
+                colors: ["#8B5A2B", "#BEB7A4"]
+            }
+        ];
+
+        let cart = [];
+        let favorites = [];
+        let currentTab = 'home';
+        let currentSlide = 0;
+        let selectedSpaceFilter = 'all';
+        let currentCatalogFilter = 'all';
+
+        // Auto slide carousel interval
+        let carouselInterval = setInterval(() => {
+            nextSlide();
+        }, 5000);
+
+        function nextSlide() {
+            setSlide((currentSlide + 1) % 3);
+        }
+
+        function setSlide(index) {
+            currentSlide = index;
+            const slides = document.querySelectorAll('.carousel-slide');
+            const dots = document.querySelectorAll('.carousel-dot');
+            
+            slides.forEach((slide, i) => {
+                if (i === index) {
+                    slide.classList.remove('opacity-0');
+                    slide.classList.add('opacity-100');
+                } else {
+                    slide.classList.remove('opacity-100');
+                    slide.classList.add('opacity-0');
+                }
+            });
+
+            dots.forEach((dot, i) => {
+                if (i === index) {
+                    dot.classList.remove('bg-white/40');
+                    dot.classList.add('bg-white');
+                } else {
+                    dot.classList.remove('bg-white');
+                    dot.classList.add('bg-white/40');
+                }
+            });
+        }
+
+        // Initialize App
+        window.addEventListener('DOMContentLoaded', () => {
+            // Apply initial tab active states on load
+            syncTabStates('home');
+            renderHomeProducts();
+            renderCatalogProducts();
+            updateBadges();
+        });
+
+        // VIEWPORT SWITCHER CONTROL
+        function switchView(mode) {
+            const container = document.getElementById('main-viewport-container');
+            const shell = document.getElementById('device-shell');
+            const notch = document.getElementById('device-notch');
+            const btnMobile = document.getElementById('btn-view-mobile');
+            const btnWide = document.getElementById('btn-view-wide');
+
+            // เบสคลาสพื้นฐานที่ต้องมีเสมอ
+            const baseClasses = "relative mx-auto bg-nesta-darkBg transition-all duration-500 flex flex-col overflow-hidden";
+
+            if (mode === 'mobile') {
+                // อัปเดต Shell ให้กลับเป็นคลาสมาตรฐานของมือถือ
+                shell.className = `${baseClasses} w-[385px] h-[835px] rounded-[48px] border-[10px] border-[#1c1a18] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.6)]`;
+                
+                container.classList.add('py-6', 'px-4', 'md:py-10');
+                container.style.backgroundColor = '#EAE5DB'; 
+                
+                notch.classList.remove('hidden');
+
+                btnMobile.className = "px-4 py-1.5 rounded text-xs font-semibold flex items-center space-x-2 transition-all duration-300 bg-nesta-gold text-nesta-darkBg";
+                btnWide.className = "px-4 py-1.5 rounded text-xs font-semibold flex items-center space-x-2 transition-all duration-300 text-gray-400 hover:text-white";
+            } else {
+                // อัปเดต Shell ให้เป็นคลาสสำหรับโหมด Wide (ลบ Border หนาและเงาเดิมออกทั้งหมด)
+                shell.className = `${baseClasses} w-[95vw] max-w-[1200px] h-[90vh] rounded-3xl border border-nesta-border shadow-2xl`;
+                
+                container.classList.remove('py-6', 'px-4', 'md:py-10');
+                container.style.backgroundColor = '#121110';
+
+                notch.classList.add('hidden');
+
+                btnMobile.className = "px-4 py-1.5 rounded text-xs font-semibold flex items-center space-x-2 transition-all duration-300 text-gray-400 hover:text-white";
+                btnWide.className = "px-4 py-1.5 rounded text-xs font-semibold flex items-center space-x-2 transition-all duration-300 bg-nesta-gold text-nesta-darkBg";
+            }
+        }
+
+        // SYNCHRONIZE TAB STATES (TOP BAR MENU ONLY)
+        function syncTabStates(tabName) {
+            const tabs = ['home', 'shop', 'scan', 'favorites', 'cart'];
+            
+            tabs.forEach(t => {
+                const headerTab = document.getElementById(`header-tab-${t}`);
+                
+                // Reset states
+                if (headerTab) {
+                    headerTab.className = "flex flex-col items-center justify-center py-2.5 px-1 rounded-xl transition-all duration-300 bg-[#1c1a18] border border-transparent text-gray-400 hover:text-nesta-gold";
+                }
+                
+                // Apply active states
+                if (t === tabName) {
+                    if (headerTab) {
+                        if (t === 'scan') {
+                            headerTab.classList.add('special-scan-active');
+                        } else {
+                            headerTab.classList.add('active-tab-glow');
+                        }
+                    }
+                }
+            });
+        }
+
+        // SWITCH TAB (Main Routing)
+        function switchTab(tabName) {
+            currentTab = tabName;
+            
+            // Hide all tab views
+            const views = ['view-home', 'view-shop', 'view-scan', 'view-favorites', 'view-cart', 'view-consultation'];
+            views.forEach(v => document.getElementById(v).classList.add('hidden'));
+
+            // Show target view
+            document.getElementById(`view-${tabName}`).classList.remove('hidden');
+
+            // Synchronize visual styling for the menus
+            syncTabStates(tabName);
+
+            // Specific Tab Activations
+            if (tabName === 'favorites') {
+                renderFavorites();
+            } else if (tabName === 'cart') {
+                renderCart();
+            }
+        }
+
+        // RENDER HOME PRODUCTS (Dual Column)
+        function renderHomeProducts() {
+            const grid = document.getElementById('home-product-grid');
+            grid.innerHTML = '';
+
+            // Filter by Space category if selected
+            const filtered = selectedSpaceFilter === 'all' 
+                ? products 
+                : products.filter(p => p.space === selectedSpaceFilter);
+
+            document.getElementById('product-count-home').textContent = `${filtered.length} รายการ`;
+
+            filtered.forEach(p => {
+                const isFav = favorites.includes(p.id);
+                const colorDots = p.colors.map(col => `
+                    <span class="w-2.5 h-2.5 rounded-full border border-nesta-border/40 inline-block" style="background-color: ${col}"></span>
+                `).join(' ');
+
+                const card = document.createElement('div');
+                card.className = "bg-[#1c1a18] border border-nesta-border rounded-xl overflow-hidden flex flex-col justify-between p-2.5 hover:border-nesta-gold/40 transition-all zoom-container cursor-pointer";
+                card.setAttribute('onclick', `openProductDetail(${p.id})`);
+                
+                card.innerHTML = `
+                    <div class="relative w-full h-28 rounded-lg overflow-hidden bg-black flex items-center justify-center">
+                        <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover zoom-img">
+                        <button onclick="event.stopPropagation(); toggleFav(${p.id})" class="absolute top-1.5 right-1.5 bg-black/50 hover:bg-nesta-gold/80 hover:text-nesta-darkBg text-white w-6 h-6 rounded-full flex items-center justify-center transition-colors">
+                            <i class="${isFav ? 'fa-solid fa-heart text-nesta-gold' : 'fa-regular fa-heart'} text-[10px]"></i>
+                        </button>
+                    </div>
+                    <div class="pt-2 text-left space-y-1">
+                        <h4 class="text-[10px] text-gray-300 font-semibold truncate leading-normal">${p.name}</h4>
+                        <div class="flex items-center space-x-1">
+                            ${colorDots}
+                        </div>
+                        <div class="flex items-center justify-between pt-1">
+                            <span class="text-nesta-gold font-bold text-[10px]">฿${p.price.toLocaleString()}</span>
+                            <button onclick="event.stopPropagation(); addToCart(${p.id})" class="bg-[#2c251e] text-[9px] text-nesta-gold hover:bg-nesta-gold hover:text-nesta-darkBg px-2 py-1 rounded transition-colors font-bold">เพิ่มลงตะกร้า</button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // RENDER SHOP CATALOG (List format)
+        function renderCatalogProducts() {
+            const list = document.getElementById('catalog-products-list');
+            list.innerHTML = '';
+
+            const filtered = currentCatalogFilter === 'all'
+                ? products
+                : products.filter(p => p.category === currentCatalogFilter);
+
+            filtered.forEach(p => {
+                const card = document.createElement('div');
+                card.className = "bg-[#1c1a18] border border-nesta-border rounded-xl p-2.5 flex items-center space-x-3 cursor-pointer hover:border-nesta-gold/30 transition-all";
+                card.setAttribute('onclick', `openProductDetail(${p.id})`);
+
+                card.innerHTML = `
+                    <div class="w-20 h-20 rounded-lg overflow-hidden bg-black flex-shrink-0">
+                        <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex-grow text-left space-y-1 overflow-hidden">
+                        <span class="text-[8px] font-bold text-nesta-gold uppercase tracking-wider">${p.category}</span>
+                        <h4 class="text-[10px] font-bold text-white truncate">${p.name}</h4>
+                        <p class="text-[9px] text-gray-400 truncate font-light">${p.desc}</p>
+                        <div class="flex items-center justify-between pt-0.5">
+                            <span class="text-nesta-gold font-bold text-xs">฿${p.price.toLocaleString()}</span>
+                            <button onclick="event.stopPropagation(); addToCart(${p.id})" class="bg-[#2c251e] hover:bg-nesta-gold hover:text-nesta-darkBg text-nesta-gold font-bold text-[9px] px-2.5 py-1 rounded transition-colors">เพิ่มลงตะกร้า</button>
+                        </div>
+                    </div>
+                `;
+                list.appendChild(card);
+            });
+        }
+
+        // SMART AUTOMATIC SCANNER SIMULATION SYSTEM
+        function triggerSmartScan() {
+            const instructor = document.getElementById('scan-instruct-overlay');
+            const statusPill = document.getElementById('scan-status-pill');
+            const statusText = document.getElementById('scan-status-text');
+            const laser = document.getElementById('scan-laser');
+            const hotspots = document.getElementById('scan-hotspots');
+            const resultsBox = document.getElementById('scan-results-box');
+
+            // Hide instruction banner, show laser, start scan animations
+            instructor.classList.add('opacity-0', 'pointer-events-none');
+            statusPill.classList.remove('hidden');
+            laser.classList.add('scanner-active-line');
+            resultsBox.classList.add('opacity-40');
+
+            const steps = [
+                { time: 0, text: "กำลังวิเคราะห์สภาพแสง..." },
+                { time: 800, text: "สแกนระยะโครงสร้างห้อง..." },
+                { time: 1600, text: "กำลังค้นหาและจับคู่ผลิตภัณฑ์..." },
+                { time: 2400, text: "ตรวจพบคอนเซปต์ 3 รายการ!" }
+            ];
+
+            steps.forEach(step => {
+                setTimeout(() => {
+                    statusText.textContent = step.text;
+                }, step.time);
+            });
+
+            // Scan Completion
+            setTimeout(() => {
+                // Stop laser, hide status indicator, show pulsing gold target beacons
+                laser.classList.remove('scanner-active-line');
+                statusPill.classList.add('hidden');
+                hotspots.classList.remove('hidden');
+                resultsBox.classList.remove('opacity-40');
+
+                // Auto select Chandelier as first identified item!
+                selectScannedProduct(1);
+                showToast("ระบบสแกนตรวจจับวัตถุในห้องสำเร็จ!");
+            }, 3000);
+        }
+
+        // TRIGGER ON SELECT DETECTED HOTSPOT ITEM
+        function selectScannedProduct(productId) {
+            const p = products.find(prod => prod.id === productId);
+            if (!p) return;
+
+            // Update UI elements in Scanned Card
+            document.getElementById('scanned-product-placeholder').classList.add('hidden');
+            
+            const prodImg = document.getElementById('scanned-product-img');
+            prodImg.classList.remove('hidden');
+            prodImg.src = p.img;
+
+            const prodName = document.getElementById('scanned-product-name');
+            prodName.textContent = p.name;
+            prodName.className = "text-[10px] font-bold text-white truncate";
+
+            document.getElementById('scanned-product-price').textContent = `฿${p.price.toLocaleString()}`;
+
+            // Activate button actions
+            const detailsBtn = document.getElementById('scanned-product-details-btn');
+            detailsBtn.removeAttribute('disabled');
+            detailsBtn.className = "bg-[#121110] hover:bg-nesta-gold hover:text-nesta-darkBg text-nesta-gold text-[8px] font-bold py-1 px-1.5 rounded border border-nesta-border transition-colors";
+            detailsBtn.setAttribute('onclick', `openProductDetail(${p.id})`);
+
+            const cartBtn = document.getElementById('scanned-product-cart-btn');
+            cartBtn.removeAttribute('disabled');
+            cartBtn.className = "bg-nesta-gold hover:bg-nesta-goldDark text-nesta-darkBg text-[8px] font-bold py-1 px-1.5 rounded transition-colors";
+            cartBtn.setAttribute('onclick', `addToCart(${p.id})`);
+
+            showToast(`ตรวจจับพบ: ${p.name}`);
+        }
+
+        // RENDER FAVORITES
+        function renderFavorites() {
+            const list = document.getElementById('favorites-list');
+            list.innerHTML = '';
+
+            if (favorites.length === 0) {
+                list.innerHTML = `
+                    <div class="py-12 text-center text-gray-500 space-y-2">
+                        <i class="fa-regular fa-heart text-3xl text-gray-700"></i>
+                        <p class="text-[10px] font-light">ยังไม่มีสินค้าที่ถูกเพิ่มในรายการโปรด</p>
+                    </div>
+                `;
+                return;
+            }
+
+            favorites.forEach(id => {
+                const p = products.find(prod => prod.id === id);
+                if (!p) return;
+
+                const card = document.createElement('div');
+                card.className = "bg-[#1c1a18] border border-nesta-border rounded-xl p-2.5 flex items-center justify-between";
+                card.innerHTML = `
+                    <div class="flex items-center space-x-3">
+                        <div class="w-16 h-16 rounded-lg overflow-hidden bg-black flex-shrink-0">
+                            <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover">
+                        </div>
+                        <div class="text-left">
+                            <h4 class="text-[10px] font-bold text-white">${p.name}</h4>
+                            <p class="text-nesta-gold text-[10px] font-bold mt-1">฿${p.price.toLocaleString()}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <button onclick="addToCart(${p.id})" class="bg-nesta-gold text-nesta-darkBg text-[9px] font-bold px-2 py-1 rounded"><i class="fa-solid fa-cart-plus"></i></button>
+                        <button onclick="toggleFav(${p.id}); renderFavorites();" class="bg-[#2c251e] text-red-400 text-[9px] px-2 py-1 rounded"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                `;
+                list.appendChild(card);
+            });
+        }
+
+        // RENDER CART
+        function renderCart() {
+            const list = document.getElementById('app-cart-list');
+            const totalText = document.getElementById('app-cart-total');
+            list.innerHTML = '';
+
+            if (cart.length === 0) {
+                list.innerHTML = `
+                    <div class="py-12 text-center text-gray-500 space-y-2">
+                        <i class="fa-solid fa-shopping-bag text-3xl text-gray-700"></i>
+                        <p class="text-[10px] font-light">ตะกร้าของคุณยังว่างเปล่า</p>
+                    </div>
+                `;
+                totalText.textContent = '฿0';
+                return;
+            }
+
+            let total = 0;
+            cart.forEach(item => {
+                const p = products.find(prod => prod.id === item.id);
+                if (!p) return;
+
+                total += p.price * item.quantity;
+                const card = document.createElement('div');
+                card.className = "bg-[#1c1a18] border border-nesta-border rounded-xl p-2.5 flex items-center justify-between";
+                card.innerHTML = `
+                    <div class="flex items-center space-x-3">
+                        <div class="w-14 h-14 rounded-lg overflow-hidden bg-black flex-shrink-0">
+                            <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover">
+                        </div>
+                        <div class="text-left space-y-0.5">
+                            <h4 class="text-[10px] font-bold text-white max-w-[120px] truncate">${p.name}</h4>
+                            <p class="text-nesta-gold text-[10px] font-bold">฿${p.price.toLocaleString()}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2.5">
+                        <div class="flex items-center space-x-2 bg-[#121110] border border-nesta-border rounded-lg px-2 py-1">
+                            <button onclick="updateCartQty(${p.id}, -1)" class="text-[9px] text-gray-400 hover:text-white font-bold">-</button>
+                            <span class="text-[10px] font-bold text-white w-4 text-center">${item.quantity}</span>
+                            <button onclick="updateCartQty(${p.id}, 1)" class="text-[9px] text-gray-400 hover:text-white font-bold">+</button>
+                        </div>
+                        <button onclick="removeFromCart(${p.id})" class="text-gray-500 hover:text-red-400 text-xs"><i class="fa-solid fa-trash-can"></i></button>
+                    </div>
+                `;
+                list.appendChild(card);
+            });
+
+            totalText.textContent = `฿${total.toLocaleString()}`;
+        }
+
+        // BROWSE BY SPACE FILTER ACTION
+        function filterSpace(space) {
+            selectedSpaceFilter = space;
+            renderHomeProducts();
+            showToast(`เปิดหน้าจัดหมวดหมู่: ${space.toUpperCase()}`);
+        }
+
+        // SET CATALOG TAB FILTER
+        function setCatalogFilter(cat) {
+            currentCatalogFilter = cat;
+            
+            // Highlight Button
+            ['all', 'lighting', 'sofa'].forEach(c => {
+                const btn = document.getElementById(`cf-${c}`);
+                if (c === cat) {
+                    btn.className = "text-[9px] font-bold px-2.5 py-1 rounded bg-nesta-gold text-nesta-darkBg";
+                } else {
+                    btn.className = "text-[9px] font-bold px-2.5 py-1 rounded bg-[#1c1a18] text-gray-400";
+                }
+            });
+
+            renderCatalogProducts();
+        }
+
+        // ADD TO CART
+        function addToCart(id) {
+            const foundIndex = cart.findIndex(item => item.id === id);
+            if (foundIndex > -1) {
+                cart[foundIndex].quantity += 1;
+            } else {
+                cart.push({ id: id, quantity: 1 });
+            }
+            updateBadges();
+            showToast("เพิ่มลงตะกร้าเรียบร้อย");
+            if (currentTab === 'cart') renderCart();
+        }
+
+        // UPDATE CART QUANTITY
+        function updateCartQty(id, change) {
+            const foundIndex = cart.findIndex(item => item.id === id);
+            if (foundIndex > -1) {
+                cart[foundIndex].quantity += change;
+                if (cart[foundIndex].quantity <= 0) {
+                    cart.splice(foundIndex, 1);
+                }
+                updateBadges();
+                renderCart();
+            }
+        }
+
+        // REMOVE FROM CART
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateBadges();
+            renderCart();
+            showToast("ลบสินค้าเรียบร้อย");
+        }
+
+        // TOGGLE FAVORITE
+        function toggleFav(id) {
+            const foundIndex = favorites.indexOf(id);
+            if (foundIndex > -1) {
+                favorites.splice(foundIndex, 1);
+                showToast("ลบจากรายการโปรด");
+            } else {
+                favorites.push(id);
+                showToast("เพิ่มลงรายการโปรดแล้ว");
+            }
+            updateBadges();
+            renderHomeProducts();
+        }
+
+        // UPDATE TAB BADGES (FOR TOP HEADER TAB ONLY)
+        function updateBadges() {
+            // Cart badge
+            const cartBadgeHeader = document.getElementById('header-cart-badge');
+            const totalQty = cart.reduce((acc, curr) => acc + curr.quantity, 0);
+            
+            if (totalQty > 0) {
+                if (cartBadgeHeader) {
+                    cartBadgeHeader.classList.remove('hidden');
+                    cartBadgeHeader.textContent = totalQty;
+                }
+            } else {
+                if (cartBadgeHeader) cartBadgeHeader.classList.add('hidden');
+            }
+
+            // Favorites badge
+            const favBadgeHeader = document.getElementById('header-fav-badge');
+            const favDot = document.getElementById('fav-dot');
+            
+            if (favorites.length > 0) {
+                if (favBadgeHeader) {
+                    favBadgeHeader.classList.remove('hidden');
+                    favBadgeHeader.textContent = favorites.length;
+                }
+                if (favDot) favDot.classList.remove('hidden');
+            } else {
+                if (favBadgeHeader) favBadgeHeader.classList.add('hidden');
+                if (favDot) favDot.classList.add('hidden');
+            }
+        }
+
+        // LUXURY NOTIFICATION TOAST
+        function showToast(text) {
+            const toast = document.getElementById('toast-notif');
+            document.getElementById('toast-text').textContent = text;
+            
+            toast.classList.remove('opacity-0', 'translate-y-3');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-3');
+            }, 2500);
+        }
+
+        // ALERT FALLBACK (Simulated premium modal inside iframe instead of window.alert)
+        function alertNotification(msg) {
+            showToast(msg);
+        }
+
+        // OPEN PRODUCT DETAILED OVERLAY
+        function openProductDetail(id) {
+            const p = products.find(prod => prod.id === id);
+            if (!p) return;
+
+            document.getElementById('detail-img').src = p.img;
+            document.getElementById('detail-category').textContent = p.category;
+            document.getElementById('detail-title').textContent = p.name;
+            document.getElementById('detail-price').textContent = `฿${p.price.toLocaleString()}`;
+            document.getElementById('detail-desc').textContent = p.desc;
+            document.getElementById('detail-size').textContent = p.size;
+            document.getElementById('detail-material').textContent = p.material;
+
+            const addBtn = document.getElementById('detail-add-btn');
+            addBtn.setAttribute('onclick', `addToCart(${p.id}); closeDetailOverlay();`);
+
+            const overlay = document.getElementById('detail-overlay');
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+        }
+
+        function closeDetailOverlay() {
+            const overlay = document.getElementById('detail-overlay');
+            overlay.classList.add('hidden');
+        }
+
+        // CONFIRM CHECKOUT APP SIMULATION
+        function checkoutApp() {
+            if (cart.length === 0) {
+                showToast("กรุณาเพิ่มสินค้าก่อนทำการจอง");
+                return;
+            }
+            showToast("การจองระดับพรีเมียมเสร็จสิ้น เจ้าหน้าที่จะติดต่อกลับในทันที");
+            cart = [];
+            updateBadges();
+            switchTab('home');
+        }
+    </script>
+</body>
+</html>
